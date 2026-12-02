@@ -32,10 +32,7 @@ public class ExpressionSolver
             throw new IllegalArgumentException("wrong symbols stop it");
       }
    } 
-   //             
-   //
-   //                         3
-   // String: "2 3 +"  stack: 2
+
    /*** Postfix Evaluator ***/   
    public static double solvePostfix(String expression) 
    {
@@ -51,21 +48,16 @@ public class ExpressionSolver
          double one = stack.pop();
          double calculation = calc(one, two, scan.next());
          stack.push(calculation);
-         
       }
-      
       return stack.pop();
    } 
-   //                          
-   //           0 1 2       
-   //  String: "+ 2 3"   stack:
+
    /*** Prefix Evaluator ***/   
-   public static double solvePrefix(String expression) {
+   public static double solvePrefix(String expression) 
+   {
       double calculation = 0.0;
       Stack<Double> stack = new Stack<>();
       String[] exp = expression.split(" ");
-      //   2 1 0
-      //   3 2 +
       for(int i=exp.length-1; i>=0; i--)
       {
          if(isNumber(exp[i]))

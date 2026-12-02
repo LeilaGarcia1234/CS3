@@ -12,6 +12,7 @@ public class Lab13c
 	public static void main ( String[] args )
 	{
 		//Postfix
+      out.println("Postfix: ");
       ExpressionSolver test1 = new ExpressionSolver();
       out.println("2 7 + 1 2 + + = " + test1.solvePostfix("2 7 + 1 2 + +"));
       
@@ -30,7 +31,10 @@ public class Lab13c
       ExpressionSolver test6 = new ExpressionSolver();
       out.println("35 5 + 2 * 4 / 19 + = " + test6.solvePostfix("2.3 49.2 + 0.27 * 9 2 / +"));
       
+      out.println();
+      
       //prefix
+      out.println("Prefix: ");
       ExpressionSolver test7 = new ExpressionSolver();
       out.println("+ 2 3 = " + test7.solvePrefix("+ 2 3"));
       

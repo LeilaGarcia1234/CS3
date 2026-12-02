@@ -25,20 +25,35 @@ public class IntQueue
 
 	public IntQueue()
 	{
+      listOfInts = new ArrayList<>();
+      rayOfInts = new int[numInts];
 	}
 
 	public void add(int item)
 	{
+      if(rayOfInts[0] == null)
+         rayOfInts[0] = item;
+      else
+         throw new IllegalStateException("no");
 	}
 
 	public int remove()
 	{
-		return 0;
+		if(rayOfInts.length != 0)
+         rayOfInts[0] = null;
+         
+      return rayOfInts[0];
 	}
 
 	public boolean isEmpty()
 	{
-		return false;
+		for(int i=0; i<rayOfInts.length; i++)
+      {
+         if(rayOfInts[i] != null)
+            return false;
+      }
+      
+      return true;
 	}
 
 	public int peek()
