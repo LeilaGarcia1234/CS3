@@ -23,15 +23,12 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    public int size() {
       return size;
    }
-      
+
    public boolean offer(Integer item) { 
       if(size+1 <= myQueue.length)
       {
          size++;
-         for(int i=size-1; i>0; i--){
-            myQueue[i] = myQueue[size-i];
-         }
-         myQueue[0] = item;
+         myQueue[size-1] = item;
          return true;
       }
       return false;
@@ -92,12 +89,13 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    public String toString() {
       return Arrays.toString(myQueue);
    }
-
+///////////////-----------
    public Iterator<Integer> iterator() {
       return null;
    }
     
-   class IntQueueIterator implements Iterator<Integer> {
+   class IntQueueIterator implements Iterator<Integer> 
+   {
       private int currentIndex = 0;
    
        // prevent creating a synthetic constructor
@@ -105,12 +103,19 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    
       @Override
       public boolean hasNext() {
-         return false;
+      if(size != myQueue.length && myQueue[currentIndex+1] != null)
+         return true;
+      return false;
       }
    
       @Override
       public Integer next() {
-         return null;
+         if(hasNext())
+         {
+            currentIndex++;
+            return myQueue[currentIndex];
+         }
+         return 0;
       }
    
       @Override
