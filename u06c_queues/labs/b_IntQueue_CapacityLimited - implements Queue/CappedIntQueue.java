@@ -26,7 +26,7 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
 
    public boolean offer(Integer item) { 
       if(size+1 <= myQueue.length)
-      {
+      { 
          size++;
          myQueue[size-1] = item;
          return true;
@@ -37,13 +37,14 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    public Integer poll() {
       //remove element in spot 0 if size > 0 and then move all elements left one
       if(size <= 0)
-         return null;
+         return null; 
       size--;
       Integer num = myQueue[0];
-      myQueue[0] = null;
+      
       for(int i=1; i<=size; i++){
          myQueue[i-1] = myQueue[i];
       }
+      
       return num;
    }
 
@@ -60,9 +61,9 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
 
    // This should call poll() and throw an exception when offer returns null.
    public Integer remove() {
-      if(offer(poll()))
+      
          return poll();
-      throw new NoSuchElementException("no");
+      //throw new NoSuchElementException("no");
    }
 
    // This should call peek() and throw an exception when offer returns null.
@@ -74,8 +75,8 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
 
    public boolean isEmpty() {
       if(size>0)
-         return true;
-      return false;
+         return false;
+      return true;
    }
    
    // Loop thru array and store null everywhere.
@@ -90,8 +91,10 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
       return Arrays.toString(myQueue);
    }
 ///////////////-----------
-   public Iterator<Integer> iterator() {
-      return null;
+   public Iterator<Integer> iterator() 
+   {
+      Iterator<Integer> it = new IntQueueIterator();
+      return it;
    }
     
    class IntQueueIterator implements Iterator<Integer> 
@@ -99,7 +102,10 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
       private int currentIndex = 0;
    
        // prevent creating a synthetic constructor
-      IntQueueIterator() { }
+      IntQueueIterator() 
+      {  
+         currentIndex = 0;
+      }
    
       @Override
       public boolean hasNext() {
